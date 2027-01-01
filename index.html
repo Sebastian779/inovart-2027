@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inovart 2027</title>
+<meta name="description" content="Un saludo de Año Nuevo del equipo de Inovart, impresión creativa. Toca para imprimir tu mensaje.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inovart">
+<meta property="og:title" content="Inovart 2027">
+<meta property="og:description" content="¡Feliz Año Nuevo! Toca para abrir tu saludo de Inovart.">
+<meta property="og:url" content="https://inovart-2027.vercel.app/">
+<meta property="og:image" content="https://inovart-2027.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f2040;--navy:#23244a;--gold:#a8823f;--soft:#5b5c78;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 56px;text-align:center;position:relative;z-index:1}
+.logo{display:block;width:min(300px,78%);height:auto;margin:6px auto 22px}
+h1{font:600 clamp(36px,10vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;color:var(--navy)}
+.sub{color:var(--soft);margin:0 auto 26px;max-width:34ch}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);font-size:14px;margin:0 0 18px}
+.rule::before,.rule::after{content:"";height:1px;width:40px;background:var(--gold)}
+.printer{position:relative;width:min(320px,88%);margin:0 auto;z-index:3}
+.top{height:46px;margin:0 14%;background:#e9e7f1;border-radius:12px 12px 0 0;box-shadow:inset 0 -6px 0 #d9d6e6}
+.body{background:var(--navy);border-radius:18px;padding:22px 20px 18px;box-shadow:0 14px 30px -12px rgba(31,32,64,.55)}
+.panel{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lights{display:flex;gap:7px}
+.lights i{width:9px;height:9px;border-radius:50%;background:#44466e}
+.on .lights i{animation:blink .6s infinite alternate}
+.lights i:nth-child(1){--c:#e8336e}.lights i:nth-child(2){--c:#f7c72b;animation-delay:.2s}.lights i:nth-child(3){--c:#22b8d8;animation-delay:.4s}
+@keyframes blink{to{background:var(--c);box-shadow:0 0 8px var(--c)}}
+.brand{color:#cdbb8e;font:500 13px Jost,sans-serif;opacity:.9}
+.slot{margin-top:16px;height:10px;border-radius:6px;background:#0f1030;box-shadow:inset 0 2px 3px #000}
+button{font:500 17px Jost,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:48px;padding:12px 26px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.go{margin-top:26px;background:var(--navy);color:#fff;box-shadow:0 8px 18px -8px rgba(31,32,64,.7);position:relative}
+.go::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:2px;border-radius:2px;background:linear-gradient(90deg,#e8336e,#f5802a,#f7c72b,#5fbf4a,#22b8d8,#2f6fd1)}
+.go:active{transform:scale(.97)}
+.out{display:grid;grid-template-rows:0fr;transition:grid-template-rows 2.8s cubic-bezier(.4,.1,.3,1);width:min(286px,80%);margin:-6px auto 0;position:relative;z-index:2}
+.out.on{grid-template-rows:1fr}
+.out>div{overflow:hidden}
+.sheet{background:var(--paper);border:1px solid #ecebf3;border-top:0;border-radius:0 0 6px 6px;padding:26px 22px 24px;box-shadow:0 18px 30px -18px rgba(31,32,64,.45);text-align:center}
+.year{font:600 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--navy);margin:0}
+.stroke{height:12px;margin:8px auto 16px;width:86%;border-radius:50%/100%;background:linear-gradient(90deg,#e8336e,#f5802a,#f7c72b,#5fbf4a,#22b8d8,#2f6fd1);transform:rotate(-1.5deg);filter:blur(.3px);opacity:.92;clip-path:polygon(0 60%,8% 20%,50% 0,92% 20%,100% 55%,92% 85%,50% 100%,8% 90%)}
+.msg{font:500 19px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:0 0 14px}
+.msg em{color:var(--gold);font-style:italic}
+.sign{font-size:14px;color:var(--gold);margin:0}
+.again{margin-top:22px;background:transparent;color:var(--navy);border:1px solid #d6d4e4;display:none}
+.done .again{display:inline-block}
+.done .go{display:none}
+.foot{margin-top:34px;font-size:13px;color:#8a8ba3}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){.out{transition:none}.on .lights i{animation:none;background:var(--c)}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app">
+<img class="logo" alt="Inovart, impresión creativa" src="logo.jpg" width="702" height="260">
+<h1 id="hi">¡Feliz 2027!</h1>
+<p class="sub" id="sub">Tenemos algo preparado para ti. Toca el botón y deja que nuestra impresora haga su magia.</p>
+<div class="printer" id="pr">
+  <div class="top"></div>
+  <div class="body">
+    <div class="panel"><div class="lights"><i></i><i></i><i></i></div><span class="brand">Inovart · edición 2027</span></div>
+    <div class="slot"></div>
+  </div>
+</div>
+<div class="out" id="out"><div>
+  <div class="sheet" role="status" aria-live="polite">
+    <p class="year">2027</p>
+    <div class="stroke"></div>
+    <p class="msg" id="msg">Gracias por confiar en nosotros durante 2026. Cada trabajo que imprimimos juntos fue una oportunidad de darle color a tus ideas.</p>
+    <p class="msg">Que este nuevo año llegue lleno de <em>creatividad</em>, buenos proyectos y muchos éxitos.</p>
+    <p class="sign">Con cariño, el equipo de Inovart</p>
+  </div>
+</div></div>
+<button class="go" id="go" type="button">Imprimir mi saludo</button>
+<button class="again" id="again" type="button">Celebrar otra vez</button>
+<p class="foot">Inovart · Impresión creativa</p>
+</main>
+<script>
+{
+const fix={jose:"José",maria:"María",jesus:"Jesús",ramon:"Ramón",andres:"Andrés",raul:"Raúl",victor:"Víctor",hector:"Héctor",oscar:"Óscar",angel:"Ángel",angela:"Ángela",sofia:"Sofía",lucia:"Lucía",monica:"Mónica",veronica:"Verónica",ines:"Inés",ruben:"Rubén",ivan:"Iván",adrian:"Adrián",julian:"Julián",sebastian:"Sebastián",martin:"Martín",nicolas:"Nicolás",tomas:"Tomás",joaquin:"Joaquín",agustin:"Agustín",german:"Germán",cesar:"César",efrain:"Efraín",rocio:"Rocío",belen:"Belén",simon:"Simón",fabian:"Fabián",damian:"Damián",cristian:"Cristián",elias:"Elías",matias:"Matías",tobias:"Tobías",ruth:"Ruth",noemi:"Noemí",zoe:"Zoé",dario:"Darío",mario:"Mario",alvaro:"Álvaro",ana:"Ana",rene:"René",leon:"León",aaron:"Aarón",lourdes:"Lourdes",maricielo:"Maricielo",milagros:"Milagros"};
+const dec=s=>{try{return decodeURIComponent(s.replace(/\+/g," "))}catch(e){return s}};
+let raw="";
+try{raw=new URLSearchParams(location.search).get("n")||new URLSearchParams(location.search).get("nombre")||""}catch(e){}
+if(!raw&&location.hash.length>1)raw=dec(location.hash.slice(1));
+const clean=raw.replace(/[-_.]+/g," ").replace(/[^\p{L}\p{M}\s'&]/gu,"").replace(/\s+/g," ").trim().slice(0,40);
+const name=clean.split(" ").filter(Boolean).map(w=>{const k=w.toLowerCase();if(fix[k])return fix[k];return w===w.toLowerCase()||w===w.toUpperCase()?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w}).join(" ");
+const $=i=>document.getElementById(i);
+if(name){
+  $("hi").textContent="¡Feliz 2027, "+name+"!";
+  $("msg").textContent=name+", gracias por confiar en nosotros durante 2026. Cada trabajo que imprimimos juntos fue una oportunidad de darle color a tus ideas.";
+  document.title="Inovart 2027 · "+name;
+}
+const cv=$("fx"),ctx=cv.getContext("2d");
+const cols=["#e8336e","#f5802a","#f7c72b","#5fbf4a","#22b8d8","#2f6fd1","#c9a45c"];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,dpr=1,parts=[],run=false;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+size();addEventListener("resize",size);
+const burst=(x,y)=>{const n=70,c1=cols[Math.random()*cols.length|0],c2=cols[Math.random()*cols.length|0];
+  for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,s=2+Math.random()*4.2;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:i%2?c1:c2,r:1.6+Math.random()*1.8})}};
+const confetti=()=>{for(let i=0;i<90;i++)parts.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*1.5,vy:1.5+Math.random()*2.5,life:1.6,c:cols[i%cols.length],r:3+Math.random()*3,q:1,rot:Math.random()*6})};
+const tick=()=>{ctx.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.life>0&&p.y<H+30);
+  for(const p of parts){
+    if(p.q){p.x+=p.vx+Math.sin(p.y/30);p.y+=p.vy;p.rot+=.08;p.life-=.004;
+      ctx.save();ctx.globalAlpha=Math.min(1,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore()}
+    else{p.vx*=.985;p.vy=p.vy*.985+.045;p.x+=p.vx;p.y+=p.vy;p.life-=.012;
+      ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+  }
+  ctx.globalAlpha=1;
+  if(parts.length)requestAnimationFrame(tick);else run=false};
+const show=()=>{if(still)return;
+  const pts=[[.25,.28],[.75,.22],[.5,.15],[.2,.5],[.8,.45],[.5,.35]];
+  pts.forEach(([x,y],i)=>setTimeout(()=>{burst(W*x,H*y);if(!run){run=true;requestAnimationFrame(tick)}},i*380));
+  setTimeout(()=>{confetti();if(!run){run=true;requestAnimationFrame(tick)}},300)};
+$("go").addEventListener("click",()=>{
+  $("pr").classList.add("on");$("app").classList.add("done");
+  setTimeout(()=>$("out").classList.add("on"),still?0:500);
+  setTimeout(()=>{$("pr").classList.remove("on");show();$("again").focus({preventScroll:true})},still?0:2600);
+  setTimeout(()=>$("out").scrollIntoView({behavior:still?"auto":"smooth",block:"center"}),900);
+});
+$("again").addEventListener("click",show);
+}
+</script>
+</body>
+</html>
